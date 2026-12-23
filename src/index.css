@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bf-teal: #2E9CA6;
+  --color-bf-teal-dark: #237C84;
+  --color-bf-navy: #1F2A38;
+  --color-bf-aqua: #77C8CF;
+  --color-bf-mint: #BFE6E8;
+  --color-bf-cream: #F6F2E9;
+  --color-bf-gold: #F5B82E;
+  --color-bf-p1: #2E9CA6;
+  --color-bf-p2: #2F9E66;
+  --color-bf-p3: #E07A35;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-display: "Baloo 2", "Montserrat", sans-serif;
+  --font-arabic: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+    background-color: #F6F2E9;
+    color: #1F2A38;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F6F2E9;
+    background-image:
+      radial-gradient(rgba(46, 156, 166, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(31, 42, 56, 0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Baloo 2", "Montserrat", sans-serif;
+}
+
+.font-arabic {
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+/* Shimmer sweep animation for unlocked Project Certificates */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.certificate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.certificate-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(245, 184, 46, 0.28) 45%,
+    rgba(255, 255, 255, 0.55) 52%,
+    rgba(245, 184, 46, 0.2) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Soft underline highlight for detected linguistic cues */
+.cue-underline {
+  background-image: linear-gradient(transparent 72%, rgba(46, 156, 166, 0.28) 72%);
+  padding-inline: 2px;
+  border-radius: 3px;
+}
+
+/* Clean custom scrollbar for horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-shimmer::after {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 760px !important;
+  }
+}
